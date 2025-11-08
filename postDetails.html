@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/all.min.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <script src="./node_modules/axios/dist/axios.min.js"></script>
+  <title>Post</title>
+</head>
+<body>
+  <!-- Start Loder -->
+  <div class="loder"> 
+    <div class="lds-roller">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+    <h4>Loding...</h4>
+  </div>
+  <!-- End Loder -->
+  
+  <!-- Start Modals -->
+  <!-- Start Modal Login --> 
+  <div class="modal fade" id="login-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Login</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="removeFocus()"></button>
+        </div>
+        <div class="modal-body">
+          <form id="login-form">
+            <div class="mb-3">
+              <label for="recipient-name" class="col-form-label">Username</label>
+              <input type="text" class="form-control" id="login-username-input">
+              <p class="bg-danger text-light mt-1 rounded-1 w-50 text-center" id="login-error-username"></p>
+            </div>
+            <div class="mb-3">
+              <label for="message-text" class="col-form-label">Password</label>
+              <input type="password" class="form-control" id="login-password-input">
+              <p class="bg-danger text-light mt-1 rounded-1 w-50 text-center" id="login-error-password"></p>
+            </div>
+          </form>
+          <p class="bg-danger text-light mt-1 rounded-2 text-center" id="error-login"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="removeFocus()">Close</button>
+          <button type="button" class="btn btn-primary" id="btn-login" onclick="LoginBtnClicked()">Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal Login -->
+  
+  <!-- Start Modal Register --> 
+  <div class="modal fade" id="register-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Register A New User</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="removeFocus()"></button>
+        </div>
+        <div class="modal-body">
+          <form id="register-form">
+            <div class="mb-3">
+              <label for="message-text" class="col-form-label">Name</label>
+              <input type="text" class="form-control" id="name-input">
+              <p class="bg-danger text-light mt-1 rounded-1 w-50 text-center" id="register-error-name"></p>
+            </div>
+            <div class="mb-3">
+              <label for="recipient-name" class="col-form-label">Username</label>
+              <input type="text" class="form-control" id="register-username-input">
+              <p class="bg-danger text-light mt-1 rounded-1 w-50 text-center" id="register-error-username"></p>
+            </div>
+            <div class="mb-3">
+              <label for="message-text" class="col-form-label">Password</label>
+              <input type="password" class="form-control" id="register-password-input">
+              <p class="bg-danger text-light mt-1 rounded-1 w-50 text-center" id="register-error-password"></p>
+            </div>
+            <div class="mb-3">
+              <label for="message-text" class="col-form-label">Profile Image</label>
+              <input type="file" class="form-control" id="register-image-input">
+              <p class="bg-danger text-light mt-1 rounded-1 w-50 text-center" id="register-error-image"></p>
+            </div>
+          </form>
+          <p class="bg-danger text-light mt-1 rounded-1 w-50 text-center" id="message-error"></p> 
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="removeFocus()">Close</button>
+          <button type="button" class="btn btn-primary" id="btn-register" onclick="RegisterBtnClicked()">Register</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal Register -->
+  
+  <!-- Start Modal Create Post --> 
+  <div class="modal fade" id="create-post-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="post-modal-title">Create A New Post</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="removeFocus()"></button>
+        </div>
+        <div class="modal-body">
+          <form id="create-post-form">
+            <div class="mb-3">
+              <label for="title-input" class="col-form-label">Title</label>
+              <input type="text" class="form-control" id="title-post-input">
+              <input type="hidden" value="" id="post-id-input">
+            </div>
+            <div class="mb-3">
+              <textarea name="" id="body-post-input" class="w-100 rounded-3" style="height: 100px; border-color: gray; outline: none;"></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="message-text" class="col-form-label">Image</label>
+              <input type="file" class="form-control" id="image-post-input">
+            </div>
+          </form>
+          <p class="bg-danger text-light mt-1 rounded-2 text-center" id="error-post"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="removeFocus()">Close</button>
+          <button type="button" class="btn btn-primary" id="btn-post" onclick="CreateNewPostClicked()">Create</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal Create Post -->
+  
+  <!-- Start Modal Delete --> 
+  <div class="modal fade" id="delete-post-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="post-modal-title">Are you sure you want to delete the post? 
+            <span id="delete-post-title"></span>
+          </h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="removeFocus()"></button>
+        </div>
+        <input type="hidden" id="delete-post-id">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="removeFocus()">Close</button>
+          <button type="button" class="btn btn-danger" id="btn-post" onclick="confirmPostDelete()">Yes Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal Delete -->
+  <!-- End Modals -->
+
+  <!-- Start Add Post -->
+  <div id="plus-post">
+    <!-- <div class="shadow-lg" id="icon" onclick="addBtnClicked()">
+      <i class="fa-solid fa-plus"></i>
+    </div> -->
+  </div>
+  <!-- End Add Post -->
+
+  <!-- Start Show Alert -->
+  <div id="success-alert" class="show fade" style="position: fixed; z-index: 999999; width: 30%; bottom: 0; right: 0;"></div>
+  <!-- End Show Alert -->
+
+  <!-- Start Navbar -->
+  <div class="container">
+    <div class="d-flex justify-content-center">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-lg rounded pt-4">
+          <div class="container-fluid">
+            <a href="./index.html"><img class="me-2 nav-link" src="./image/logo.jpg" alt=""></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav d-flex align-items-center">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a id="show-nav-profile" class="nav-link" href="./profile.html">Profile</a>
+                </li>
+              </ul>
+              <!-- Start If the user is not logged in -->
+              <div id="login-div" class="d-flex justify-content-end w-100">
+                <button id="login-btn" type="button" data-bs-toggle="modal" data-bs-target="#login-modal" class="btn btn-outline-success me-2">Login</button>
+                <button id="register-btn" type="button" data-bs-toggle="modal" data-bs-target="#register-modal" class="btn btn-outline-success">Register</button>
+              </div>
+              <!-- End If the user is not logged in -->
+              
+              <!-- Start If the user is logged in -->
+              <div id="logout-div" class="d-flex justify-content-end w-100 align-items-center">
+                <a style="text-decoration: none;" href="./profile.html">
+                  <img class="rounded-circle border border-1 me-2" id="image-user" src="" alt="">
+                </a>
+                <a style="text-decoration: none; color: black;" href="./profile.html">
+                  <h5 class="me-2" id="name-user"></h5>
+                </a>
+                <button onclick="logout()" id="logout-btn" type="button" class="btn btn-outline-danger me-2">Login</button>
+              </div>
+              <!-- End If the user is logged in -->
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <!-- End Navbar -->
+  
+  <!-- Start Container Post -->
+  <div class="container">
+    <div class="d-flex justify-content-center mt-5">
+      <h1><span style="color: #007bff;" id="username-span">Mazen Walid</span>'s post</h1>
+    </div>
+    <div class="col-12" id="show-post">
+          <!-- Start Post -->
+          <div class="card my-3 shadowm">
+            <div class="card-header d-flex align-items-center">
+              <img class="rounded-circle border border-2 me-2" src="./image/Mazen1.jpg" alt="">
+              <b>Mazen Walid</b>
+            </div>
+            <div class="card-body">
+              <div style="width: fit-content; margin: auto;">
+                <img class="w-100" style="max-height: 600px; background-size: cover; mask-repeat: no-repeat;" src="./image/Mazen2.jpg" alt="">
+                <h6 class="text-black-50 mt-1">2 min ago</h6>
+                <h5>Hello World</h5>
+                <p style="max-width: 450px;">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis ratione nobis eaque soluta eveniet dicta 
+                  perferendis unde voluptatem enim itaque.
+                </p>  
+              </div>
+              <hr class="w-100">
+              <div id="coments-tags">
+                <i class="fa-solid fa-comment"></i>
+                <span>(3) Comments</span>
+              </div>
+            </div>
+            <!-- Start Comments -->
+            <div class="comments">
+              <!-- Start Comment -->
+                <div class="p-3" style="background-color: rgb(235, 235, 235);">
+                  <div class="d-flex align-items-center">
+                    <img class="rounded-circle border border-1 me-2" id="image-user-comment" src="./image/defultuser.png" alt="">
+                    <b>Username</b>
+                  </div>
+                  <div>
+                    Lorem, ipsum dolor sit amet consectetur adipisicing.
+                  </div>
+                </div>
+              <!-- End Comment -->
+            </div>
+            <!-- End Comments -->
+          </div>
+          <!-- End Post -->
+    </div>
+  </div>
+  <!-- End Container Post -->
+  <script src="./js/bootstrap.bundle.min.js"></script>
+  <script src="./js/all.min.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+/* Apply consistent box sizing across all elements */
+* {
+  box-sizing: border-box;
+}
+
+/* Set a light background for the entire page */
+body {
+  background-color: rgba(255, 255, 255, 0.522);
+}
+
+/* Loader overlay styling */
+.loder {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 150px;
+  height: 150px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+  background-color: rgba(128, 128, 128, 0.854);
+  border-radius: 20px;
+}
+
+/* Loader text spacing */
+.loder > h4 {
+  margin-top: 10px;
+}
+
+/* Make navbar links clickable */
+.nav-link {
+  cursor: pointer;
+}
+
+/* Navbar logo image size */
+.navbar .container-fluid img {
+  width: 100px;
+  height: 50px;
+}
+
+/* Profile and comment user images */
+#logout-div #image-user,
+#image-user-comment,
+.card .card-header img {
+  width: 50px;
+  height: 50px;
+  background-size: cover;
+}
+
+/* Floating post button container */
+#plus-post {
+  position: relative;
+}
+
+/* Floating add-post icon styling */
+#plus-post #icon {
+  width: 55px;
+  height: 55px;
+  background-color: #50a8ff;
+  position: fixed;
+  right: 20px;
+  bottom: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover animation for add-post icon */
+#plus-post #icon:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 4px 15px rgba(80, 168, 255, 0.5);
+  background-color: #1e90ff;
+}
+
+/* Plus icon style inside the button */
+#plus-post #icon svg {
+  color: white;
+  font-size: 25px;
+}
+
+/* User stats section (posts/comments numbers) */
+.number-info {
+  color: rgb(172, 172, 172);
+  font-weight: 100;
+}
+
+/* Highlight numeric values in stats */
+.number-info span {
+  font-size: 50px;
+  color: black;
+}
+
+/* Main user info (name, username, etc.) */
+.user-main-info {
+  font-weight: 500;
+  font-size: 20px;
+}
+
+/* Start Loder Style */
+.lds-roller,
+.lds-roller div,
+.lds-roller div:after {
+  box-sizing: border-box;
+}
+.lds-roller {
+  display: inline-block;
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+.lds-roller div {
+  animation: lds-roller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  transform-origin: 40px 40px;
+}
+.lds-roller div:after {
+  content: " ";
+  display: block;
+  position: absolute;
+  width: 7.2px;
+  height: 7.2px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: -3.6px 0 0 -3.6px;
+}
+.lds-roller div:nth-child(1) {
+  animation-delay: -0.036s;
+}
+.lds-roller div:nth-child(1):after {
+  top: 62.62742px;
+  left: 62.62742px;
+}
+.lds-roller div:nth-child(2) {
+  animation-delay: -0.072s;
+}
+.lds-roller div:nth-child(2):after {
+  top: 67.71281px;
+  left: 56px;
+}
+.lds-roller div:nth-child(3) {
+  animation-delay: -0.108s;
+}
+.lds-roller div:nth-child(3):after {
+  top: 70.90963px;
+  left: 48.28221px;
+}
+.lds-roller div:nth-child(4) {
+  animation-delay: -0.144s;
+}
+.lds-roller div:nth-child(4):after {
+  top: 72px;
+  left: 40px;
+}
+.lds-roller div:nth-child(5) {
+  animation-delay: -0.18s;
+}
+.lds-roller div:nth-child(5):after {
+  top: 70.90963px;
+  left: 31.71779px;
+}
+.lds-roller div:nth-child(6) {
+  animation-delay: -0.216s;
+}
+.lds-roller div:nth-child(6):after {
+  top: 67.71281px;
+  left: 24px;
+}
+.lds-roller div:nth-child(7) {
+  animation-delay: -0.252s;
+}
+.lds-roller div:nth-child(7):after {
+  top: 62.62742px;
+  left: 17.37258px;
+}
+.lds-roller div:nth-child(8) {
+  animation-delay: -0.288s;
+}
+.lds-roller div:nth-child(8):after {
+  top: 56px;
+  left: 12.28719px;
+}
+@keyframes lds-roller {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* End Loder Style */
